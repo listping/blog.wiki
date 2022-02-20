@@ -25,40 +25,40 @@
 
  #coding=utf8
 
- import pandas as pd
- from sklearn.datasets import load_iris
- from sklearn.multiclass import OneVsOneClassifier,OneVsRestClassifier
- from sklearn.model_selection import train_test_split
- from sklearn.pipeline import make_pipeline
- from sklearn.preprocessing import StandardScaler
- from sklearn.linear_model import LogisticRegression
- from sklearn.metrics import classification_report
- feature_names = load_iris().feature_names
- dataset_data = pd.DataFrame(load_iris().data,columns=feature_names)
- dataset_target = pd.DataFrame(load_iris().target,columns=['target'])
- data = pd.concat([dataset_data,dataset_target],axis = 1)
+    import pandas as pd
+    from sklearn.datasets import load_iris
+    from sklearn.multiclass import OneVsOneClassifier,OneVsRestClassifier
+    from sklearn.model_selection import train_test_split
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.metrics import classification_report
+    feature_names = load_iris().feature_names
+    dataset_data = pd.DataFrame(load_iris().data,columns=feature_names)
+    dataset_target = pd.DataFrame(load_iris().target,columns=['target'])
+    data = pd.concat([dataset_data,dataset_target],axis = 1)
 
- #获取标签变量的类别
- unique_targets = data['target'].unique()
- print (unique_targets)
+    #获取标签变量的类别
+    unique_targets = data['target'].unique()
+    print (unique_targets)
 
- # 采用OvA策略，三个类别对应三个模型，用字典格式存储
- models = {}
+    # 采用OvA策略，三个类别对应三个模型，用字典格式存储
+    models = {}
 
- X_train,X_test,y_train,y_test = train_test_split(dataset_data,dataset_target,test_size=0.2)
+    X_train,X_test,y_train,y_test = train_test_split(dataset_data,dataset_target,test_size=0.2)
 
- lr = LogisticRegression()
- lr.fit(X_train,y_train)
- lr_predict = lr.predict(X_test)
- print(classification_report(y_test,lr_predict))
+    lr = LogisticRegression()
+    lr.fit(X_train,y_train)
+    lr_predict = lr.predict(X_test)
+    print(classification_report(y_test,lr_predict))
 
- OvO = OneVsRestClassifier(make_pipeline(StandardScaler(),LogisticRegression()))
- OvO.fit(X_train,y_train)
- ovo_predict = OvO.predict(X_test)
+    OvO = OneVsRestClassifier(make_pipeline(StandardScaler(),LogisticRegression()))
+    OvO.fit(X_train,y_train)
+    ovo_predict = OvO.predict(X_test)
 
- print('类别标签有:%s' % OvO.classes_)
- print('分类器个数:%d' % len(OvO.estimators_))
- print(classification_report(y_test,ovo_predict))
+    print('类别标签有:%s' % OvO.classes_)
+    print('分类器个数:%d' % len(OvO.estimators_))
+    print(classification_report(y_test,ovo_predict))
 
 
 ## 参考：
